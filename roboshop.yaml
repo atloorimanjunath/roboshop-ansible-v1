@@ -14,8 +14,9 @@
       - roboshop-common
       - roboshop-{{ item }}
       region: us-east-1
-    register: instance_output
     loop: "{{ instances}}"
+    when: action == create
+    register: instance_output
 
   - name: instances out put
     debug:
