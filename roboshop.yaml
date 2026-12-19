@@ -20,9 +20,9 @@
     when: action == "create"
     register: ec2_output
 
-  - name: ec2_output
-    debug:
-      msg: "{{ec2_output}}"
+  # - name: ec2_output
+  #   debug:
+  #     msg: "{{ec2_output}}"
 
   - name: create and update r53 route record
     amazon.aws.route53:
