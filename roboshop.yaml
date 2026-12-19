@@ -18,7 +18,7 @@
       region: us-east-1
     loop: "{{ instances }}"
     when: action == "create"
-    register: instance_output
+    register: ec2_output
 
   - name: create and update r53 route record
     amazon.aws.route53:
@@ -29,7 +29,7 @@
       ttl: 1
       value: "{{ item.instances[0].private_ip_address }}"
       overwrite: true
-    loop: "{{ instance_output }}"
+    loop: "{{ ec2_output }}"
     when: action == "create"
     register: route53_output
 
