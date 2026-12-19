@@ -4,20 +4,36 @@
   vars:
     instances: ["mongodb","redis","mysql","rabbitmq"]
     action: create
+    domain_name: manjudev.store
+    ami_id: ami-0055977a6e828a4f4
   tasks:
   - name: instances creation
     amazon.aws.ec2_instance:
       name: "roboshop-{{ item }}"
-      image_id: ami-0055977a6e828a4f4
+      image_id: "{{ ami_id}}"
       instance_type: t3.micro
       security_groups:
       - roboshop-common
       - roboshop-{{ item }}
       region: us-east-1
-    loop: "{{ instances}}"
+    loop: "{{ instances }}"
     when: action == "create"
     register: instance_output
 
-  # - name: instances out put
-  #   debug:
-  #    msg: "{{ instance_output }}"
+  - name: create and update r53 route record
+    amazon.aws.route53:
+      state: present
+      zone: "{{ domain_name }}"
+      record: "{{ item.item}}.{{ domain_name }}" #mongodb.manjudev.store
+      type: A 
+      ttl: 1
+      value: "{{ item.instances[0].private_ip_address }}"
+      overwrite: true
+    loop: "{{ instance_output }}"
+    when: action == "create"
+    register: route53_output
+
+  - name: print route53
+    debug:
+      msg: "{{ route53_output }}"
+
