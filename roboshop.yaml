@@ -4,7 +4,7 @@
   vars:
     instances: ["mongodb","redis","mysql","rabbitmq"]
     action: create
-  tsks:
+  tasks:
   - name: instances creation
     amazon.aws.ec2_instance:
       name: "roboshop-{{ item }}"
