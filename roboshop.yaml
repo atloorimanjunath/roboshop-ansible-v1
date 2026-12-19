@@ -45,9 +45,10 @@
   amazon.aws.route53:
     state: absent
     zone: "{{ domain_name }}"
-    record: "{{ instance }}.{{ domain_name }}" #mongodb.manjudev.store
+    record: "{{ item }}.{{ domain_name }}" #mongodb.manjudev.store
     type: A 
     ttl: 1
+  loop: "{{ instances }}"
   when: action == "delete"
   
 - name: instances delete
