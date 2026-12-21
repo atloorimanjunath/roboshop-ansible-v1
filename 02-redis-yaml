@@ -2,7 +2,7 @@
   hosts: redis
   become: yes
   tasks:
-  - name: default disable and enable redis
+  - name: enable redis
     ansible.builtin.command: dnf module enable redis:7 -y
   
   - name: instal redis

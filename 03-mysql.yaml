@@ -1,0 +1,17 @@
+- name: roboshop redis
+  hosts: redis
+  become: yes
+  tasks:
+  - name: enable mysql 8.4
+    ansible.builtin.command: dnf module enable mysql:8.4 -y
+  
+  - name: install mysql
+    ansible.builtin.package:
+     name:  mysql-server
+     state: present
+
+  - name: start and enable mysql
+    ansible.builtin.service:
+      name: mysqld
+      state: started
+      enabled: true
