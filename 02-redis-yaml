@@ -3,7 +3,7 @@
   become: yes
   tasks:
   - name: default disable and enable redis
-    ansible.builtin.command:
+    ansible.builtin.command: |
       dnf module disable redis -y
       dnf module enable redis:7 -y
   
