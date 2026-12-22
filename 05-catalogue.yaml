@@ -28,7 +28,7 @@
       state: directory
   
   - name: download code 
-    ansible.builtin.get_file:
+    ansible.builtin.get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
       path: /tmp/catalogue.zip
 
