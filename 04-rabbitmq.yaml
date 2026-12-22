@@ -9,6 +9,7 @@
 
   - name: install rabbitmq server
     package:
-      name: erlang rabbitmq-server
+      name:
+      - erlang
+      - rabbitmq-server
       state: present
-      
