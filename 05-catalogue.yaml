@@ -44,6 +44,6 @@
       state: present
   
   - name: copy the catalogue service file
-    coyp:
+    copy:
       src: catalogue.service
       dest: /etc/systemd/system/catalogue.service
