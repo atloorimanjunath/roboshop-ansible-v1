@@ -59,7 +59,15 @@
       src: mongo.repo
       dest: /etc/yum.repos.d/mongo.repo
 
-  - name: install mongodb
+  - name: install mongodb client
     package: 
       name: mongodb-mongosh
       state: present
+  
+  - name: check the products load or not 
+    command: mongosh --host {{ mongodb_host }} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+    rejester: product_count
+
+  - name: products count
+    debug:
+      msg: "{{ product_count }}"
