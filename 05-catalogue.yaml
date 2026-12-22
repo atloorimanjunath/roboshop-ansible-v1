@@ -1,5 +1,5 @@
 - name: configure catalogue server
-  host: catalogue
+  hosts: catalogue
   become: yes
   tasks:
   - name: disable nodejs
@@ -12,4 +12,3 @@
     ansible.builtin.dnf:
       name: nodejs
       state: present
-      
