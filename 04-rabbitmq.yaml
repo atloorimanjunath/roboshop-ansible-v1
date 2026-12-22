@@ -6,3 +6,9 @@
     ansible.builtin.copy:
       src: rabbitmq.repo
       dest: /etc/yum.repos.d/rabbitmq.repo
+
+  - name: install rabbitmq server
+    package:
+      name: erlang rabbitmq-server
+      state: present
+      
