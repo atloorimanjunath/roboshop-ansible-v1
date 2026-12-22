@@ -66,7 +66,7 @@
   
   - name: check the products load or not 
     command: mongosh --host {{ mongodb_host }} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
-    rejester: product_count
+    register: product_count
 
   - name: products count
     debug:
