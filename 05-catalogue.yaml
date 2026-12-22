@@ -21,13 +21,23 @@
       system: true
       shell: /sbin/nologin
       comment: "roboshop system user"
-  
+
+  - name: remove existing app directory
+    file:
+      path: /app
+      state: absent
+
+  - name: remove catalogue.zip
+    file:
+      path: /tmp/catalogue.zip
+      state: absent
+
   - name: create app directory
     ansible.builtin.file:
       path: /app
       state: directory
   
-  - name: download code 
+  - name: download catalogue application
     ansible.builtin.get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
       dest: /tmp/catalogue.zip
@@ -39,9 +49,8 @@
       remote_src: true
 
   - name: install dependencies
-    package:
-      name: npm 
-      state: present
+    community.general.npm:
+      path: /app
   
   - name: copy the catalogue service file
     copy:
