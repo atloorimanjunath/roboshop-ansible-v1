@@ -48,12 +48,6 @@
       src: catalogue.service.j2
       dest: /etc/systemd/system/catalogue.service
 
-  - name: demon-reload and start catalogue
-    ansible.builtin.systemd_service:
-      daemon_reload: true
-      state: restarted
-      name: catalogue
-
   - name: copy mondo repo
     copy:
       src: mongo.repo
@@ -75,3 +69,9 @@
   - name: products load
     shell: mongosh --host {{ mongodb_host }} </app/db/master-data.js
     when: product_count.stdout | int == 0
+
+  - name: demon-reload and start catalogue
+    ansible.builtin.systemd_service:
+      daemon_reload: true
+      state: restarted
+      name: catalogue
