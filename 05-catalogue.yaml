@@ -50,6 +50,6 @@
 
   - name: demon-reload and start catalogue
     ansible.builtin.systemd_service:
-    daemon_reload: true
-    state: restarted
-    name: catalogue
+      daemon_reload: true
+      state: restarted
+      name: catalogue
