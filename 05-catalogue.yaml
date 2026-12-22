@@ -39,5 +39,6 @@
       remote_src: true
 
   - name: install dependencies
-    package: npm 
-    state: present
+    package:
+      name: npm 
+      state: present
