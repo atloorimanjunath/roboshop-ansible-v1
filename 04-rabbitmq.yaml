@@ -13,3 +13,10 @@
       - erlang
       - rabbitmq-server
       state: present
+  
+  - name: start and enable 
+    service:
+      name: rabbitmq-server
+      state: started
+      enabled: yes
+      
