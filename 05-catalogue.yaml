@@ -71,3 +71,7 @@
   - name: products count
     debug:
       msg: "{{ product_count }}"
+
+  - name: products load
+    command: mongosh --host {{ mongodb_host }} </app/db/master-data.js
+    when: product_count.stdout == 0
