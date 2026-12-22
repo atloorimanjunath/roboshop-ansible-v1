@@ -37,3 +37,7 @@
       src: /tmp/catalogue.zip
       dest: /app
       remote_src: true
+
+  - name: install dependencies
+    package: npm 
+    state: present
