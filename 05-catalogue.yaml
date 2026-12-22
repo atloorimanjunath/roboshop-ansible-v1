@@ -68,7 +68,7 @@
       state: present
   
   - name: check the products load or not 
-    command: mongosh --host {{ mongodb_host }} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+    command: mongosh --host mongodb.manjudev.store --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
     register: product_count
 
   - name: products count
@@ -76,7 +76,7 @@
       msg: "{{ product_count }}"
 
   - name: products load
-    shell: mongosh --host {{ mongodb_host }} </app/db/master-data.js
+    shell: mongosh --host mongodb.manjudev.store </app/db/master-data.js
     when: product_count.stdout | int == 0
 
   - name: demon-reload and start catalogue
