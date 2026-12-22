@@ -42,3 +42,8 @@
     package:
       name: npm 
       state: present
+  
+  - name: copy the catalogue service file
+    coyp:
+      src: catalogue.service
+      dest: /etc/systemd/system/catalogue.service

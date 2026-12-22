@@ -1,2 +1,12 @@
 ansible_user: ec2-user 
 ansible_password: DevOps321
+mongodb_host: mongodb.manjudev.store
+redis_host: redis.manjudev.store
+mysql_host: mysql.manjudev.store
+rabbitmq_host: rabbitmq.manjudev.store
+catalogue_host: catalogue.manjudev.store
+user_host: user.manjudev.store
+cart_host: cart.manjudev.store
+shipping_host: shipping.manjudev.store
+payment_host: payment.manjudev.store
+frontend_host: manjudev.store
