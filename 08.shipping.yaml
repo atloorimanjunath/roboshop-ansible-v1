@@ -60,10 +60,12 @@
   
   - name: build shipping
     command: mvn clean package
-    chdir: /app
+    args:
+     chdir: /app
 
-  - name: movie the shipping jar files
+  - name: move shipping jar file
     command: mv target/shipping.jar shipping.jar
-    chdir: /app
+    args:
+     chdir: /app
 
-  -
+  
