@@ -11,4 +11,39 @@
       - maven
       - java-25-openjdk-devel
       - maven-openjdk25
-      state: present 
+      state: present # installing this so that we no need to set JAVA_HOME again
+
+  - name: create roboshop system shipping
+    user:
+      name: roboshop
+      create_home: false
+      home: /app
+      system: true
+      shell: /sbin/nologin
+      comment: "roboshop system shipping"
+
+  - name: remove existing app directory
+    file:
+      path: /app
+      state: absent
+
+  - name: remove shipping.zip
+    file:
+      path: /tmp/shipping.zip
+      state: absent
+
+  - name: create app directory
+    ansible.builtin.file:
+      path: /app
+      state: directory
+  
+  - name: download shipping application
+    ansible.builtin.get_url:
+      url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip
+      dest: /tmp/shipping.zip
+
+  - name: unzip the code
+    ansible.builtin.unarchive:
+      src: /tmp/shipping.zip
+      dest: /app
+      remote_src: true
