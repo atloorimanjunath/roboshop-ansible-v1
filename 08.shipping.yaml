@@ -70,7 +70,7 @@
      chdir: /app
 
   - name: check cities data exist or not
-    command: mysql -h "{{ mysql_host }}" -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;"
+    command: mysql -h mysql.manjudev.store -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;"
     register: cities_count
     ignore_errors: true
     tags:
@@ -83,13 +83,13 @@
     - mysql
 
   - name: load cities data into mysql
-    shell: mysql -h "{{ mysql_host }}" -u root -pRoboShop@1 < /app/db/master-data.sql
+    shell: mysql -h mysql.manjudev.store -u root -pRoboShop@1 < /app/db/master-data.sql
     when: cities_count.rc != 0 or cities_count.stdout | int == 0
     tags:
     - mysql
 
   - name: create app user in mysql
-    shell: mysql -h "{{ mysql_host }}" -u root -pRoboShop@1 < /app/db/app-user.sql
+    shell: mysql -h mysql.manjudev.store -u root -pRoboShop@1 < /app/db/app-user.sql
     tags:
     - mysql
 
