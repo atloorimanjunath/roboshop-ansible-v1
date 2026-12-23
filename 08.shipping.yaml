@@ -1,5 +1,5 @@
 - name: java server configure
-  tasks: shipping
+  hosts: shipping
   become: yes
   tasks:
   - name: enable maven 3.9
