@@ -1,0 +1,13 @@
+- name: java server configure
+  tasks: shipping
+  become: yes
+  tasks:
+  - name: enable maven 3.9
+    command: dnf module enable maven:3.9 -y
+  
+  - name: install java 25v
+    dnf:
+      name:
+      - manven
+      - java-25-openjdk-devel
+      state: present 
