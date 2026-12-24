@@ -11,7 +11,7 @@
     
   - name: check version
     commend: python3.14 --version
-    rejester: version_check
+    register: version_check
   
   - name: print version
     debug:
