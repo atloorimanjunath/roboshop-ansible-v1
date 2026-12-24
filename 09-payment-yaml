@@ -62,5 +62,5 @@
   - name: start and enable 
     service:
       name: payment
-      start: started
+      state: started
       enabled: true
