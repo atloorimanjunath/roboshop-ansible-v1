@@ -5,9 +5,9 @@ After=network-online.target
 [Service]
 User=roboshop
 WorkingDirectory=/app
-Environment=CART_HOST=cart.manjudev.store
+Environment=CART_HOST=localhost
 Environment=CART_PORT=8080
-Environment=USER_HOST=user.manjudev.store
+Environment=USER_HOST=localhost
 Environment=USER_PORT=8080
 Environment=AMQP_HOST=rabbitmq.manjudev.store
 Environment=AMQP_USER=roboshop
