@@ -59,8 +59,8 @@
     ansible.builtin.systemd_service:
       daemon_reload: true
     
-  - name: start and enable 
+  - name: restart and enable 
     service:
       name: payment
       state: restarted
-      enabled: true
+      enabled: yes
