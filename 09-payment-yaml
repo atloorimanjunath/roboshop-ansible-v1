@@ -43,3 +43,9 @@
       src: /tmp/payment.zip
       dest: /app
       remote_src: yes
+  
+  - name: Install dependencies 
+    ansible.builtin.pip:
+      requirements: /app/requirements.txt
+      virtualenv: /app/.venv
+      virtualenv_command: python3.14 -m venv
