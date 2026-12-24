@@ -10,7 +10,7 @@
       state: present
     
   - name: check version
-    command: python3.14 --version
+    command: python --version
     register: version_check
   
   - name: print version
