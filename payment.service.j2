@@ -9,7 +9,7 @@ Environment=CART_HOST=localhost
 Environment=CART_PORT=8080
 Environment=USER_HOST=localhost
 Environment=USER_PORT=8080
-Environment=AMQP_HOST=rabbitmq.manjudev.store
+Environment=AMQP_HOST=172.31.15.76
 Environment=AMQP_USER=roboshop
 Environment=AMQP_PASS=roboshop123
 ExecStart=/app/.venv/bin/gunicorn --config gunicorn.conf.py --no-control-socket payment:app
