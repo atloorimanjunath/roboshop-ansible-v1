@@ -83,13 +83,13 @@
     - mysql
 
   - name: load cities data into mysql
-    shell: mysql -h mysql.manjudev.store -u root -pRoboShop@1 < /app/db/master-data.sql
+    shell: mysql -h mysql.manjudev.store -uroot -pRoboShop@1 < /app/db/master-data.sql
     when: cities_count.rc != 0 or cities_count.stdout | int == 0
     tags:
     - mysql
 
   - name: create app user in mysql
-    shell: mysql -h mysql.manjudev.store -u root -pRoboShop@1 < /app/db/app-user.sql
+    shell: mysql -h mysql.manjudev.store -uroot -pRoboShop@1 < /app/db/app-user.sql
     tags:
     - mysql
 
