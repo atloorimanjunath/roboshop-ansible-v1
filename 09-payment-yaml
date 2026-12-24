@@ -8,3 +8,11 @@
       - python3.14
       - python3.14-pip
       state: present
+    
+  - name: check version
+    commend: python3.14 --version
+    rejester: version_check
+  
+  - name: print version
+    debug:
+    msg: "{{ version_check }}"
