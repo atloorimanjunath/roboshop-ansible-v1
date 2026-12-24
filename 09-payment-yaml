@@ -9,10 +9,4 @@
       - python3.14-pip
       state: present
     
-  - name: check version
-    command: python --version
-    register: version_check
   
-  - name: print version
-    debug:
-    msg: "{{ version_check }}"
