@@ -1,5 +1,5 @@
 - name: configure payment server
-  host: payment
+  hosts: payment
   tasks: 
   - name: install paython 3.14
     dnf:
