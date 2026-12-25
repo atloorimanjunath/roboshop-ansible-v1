@@ -62,8 +62,8 @@
   - name: start and enable nginx
     service:
       name: nginx
-      state: started
       enabled: yes
+      state: started
 
   - name: Find all contents inside the directory
     ansible.builtin.find:
