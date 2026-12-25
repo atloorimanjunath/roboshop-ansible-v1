@@ -21,10 +21,10 @@
       path: /usr/share/nginx/html/*   
       state: absent
   
-  - name: Delete the the downloading existing code
-    ansible.builtin.file:
-      path: /tmp/frontend.zip
-      state: absent
+  # - name: Delete the the downloading existing code
+  #   ansible.builtin.file:
+  #     path: /tmp/frontend.zip
+  #     state: absent
 
   - name: Download file from URL
     ansible.builtin.get_url:
@@ -42,4 +42,7 @@
       src: roboshop.conf.j2
       dest: /etc/nginx/default.d/roboshop.conf
 
-  
+  - name: restart frontend
+    ansible.builtin.service:
+      name: nginx
+      state: restarted
