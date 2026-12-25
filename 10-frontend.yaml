@@ -18,3 +18,19 @@
       name: nginx
       state: started
       enabled: yes
+
+  - name: Remove default NGINX web contents
+    ansible.builtin.file:
+      path: /usr/share/nginx/html/*   
+      state: absent
+  
+  - name: Download file from URL
+    ansible.builtin.get_url:
+      url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
+      dest: /tmp/frontend.zip
+
+  - name: unziping the code
+    ansible.builtin.unarchive:
+      src: /tmp/frontend.zip
+      dest: /usr/share/nginx/html/
+      remote_src: yes
