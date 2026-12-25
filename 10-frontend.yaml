@@ -42,10 +42,10 @@
 
   - name: copy the nginx configure file
     copy:
-      src: roboshop.conf
+      src: roboshop.conf.j2
       dest: /etc/nginx/default.d/roboshop.conf
 
-  - name: restart the nginx
+  - name: restart frontend
     service:
       name: nginx
       state: restarted
