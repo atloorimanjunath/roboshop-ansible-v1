@@ -40,6 +40,11 @@
       dest: /usr/share/nginx/html/
       remote_src: yes
 
+  - name: copy the nginx configure file
+    copy:
+      src: roboshop.conf
+      dest: /etc/nginx/default.d/roboshop.conf
+
   - name: restart the nginx
     service:
       name: nginx
