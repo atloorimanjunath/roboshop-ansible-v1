@@ -12,3 +12,9 @@
     dnf:
       name: nginx
       state: present
+  
+  - name: start and enable nginx
+    service:
+      name: nginx
+      state: started
+      enabled: yes
