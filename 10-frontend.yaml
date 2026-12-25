@@ -10,39 +10,39 @@
       name: nginx
       state: present
   
-  - name: start and enable nginx
-    ansible.builtin.service:
-      name: nginx
-      state: started
-      enabled: yes
-
-  # - name: Remove default NGINX web contents
-  #   ansible.builtin.file:
-  #     path: /usr/share/nginx/html/*   
-  #     state: absent
-  
-  # - name: Delete the the downloading existing code
-  #   ansible.builtin.file:
-  #     path: /tmp/frontend.zip
-  #     state: absent
-
-  # - name: Download file from URL
-  #   ansible.builtin.get_url:
-  #     url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
-  #     dest: /tmp/frontend.zip
-
-  # - name: unziping the code
-  #   ansible.builtin.unarchive:
-  #     src: /tmp/frontend.zip
-  #     dest: /usr/share/nginx/html/
-  #     remote_src: yes
-
-  # - name: copy roboshop config
-  #   template:
-  #     src: roboshop.conf
-  #     dest: /etc/nginx/default.d/roboshop.conf
-
-  # - name: restart frontend
+  # - name: start and enable nginx
   #   ansible.builtin.service:
   #     name: nginx
-  #     state: restarted
+  #     state: started
+  #     enabled: yes
+
+  - name: Remove default NGINX web contents
+    ansible.builtin.file:
+      path: /usr/share/nginx/html/*   
+      state: absent
+  
+  - name: Delete the the downloading existing code
+    ansible.builtin.file:
+      path: /tmp/frontend.zip
+      state: absent
+
+  - name: Download file from URL
+    ansible.builtin.get_url:
+      url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
+      dest: /tmp/frontend.zip
+
+  - name: unziping the code
+    ansible.builtin.unarchive:
+      src: /tmp/frontend.zip
+      dest: /usr/share/nginx/html/
+      remote_src: yes
+
+  - name: copy roboshop config
+    template:
+      src: roboshop.conf
+      dest: /etc/nginx/default.d/roboshop.conf
+
+  - name: restart frontend
+    ansible.builtin.service:
+      name: nginx
+      state: restarted
