@@ -24,6 +24,11 @@
       path: /usr/share/nginx/html/*   
       state: absent
   
+  - name: Delete the the downloading existing code
+    ansible.builtin.file:
+      path: /tmp/frontend.zip
+      state: absent
+
   - name: Download file from URL
     ansible.builtin.get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
@@ -34,3 +39,8 @@
       src: /tmp/frontend.zip
       dest: /usr/share/nginx/html/
       remote_src: yes
+
+  - name: restart the nginx
+    service:
+      name: nginx
+      state: restarted
