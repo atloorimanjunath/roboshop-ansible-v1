@@ -59,17 +59,17 @@
       name: nginx
       state: present
 
-  # - name: start and enable nginx
-  #   service:
-  #     name: nginx
-  #     enabled: yes
-  #     state: started
+  - name: start and enable nginx
+    service:
+      name: nginx
+      enabled: yes
+      state: started
 
-  - name: enable
-    command: systemctl enable nginx
+  # - name: enable
+  #   command: systemctl enable nginx
 
-  - name: start
-    command: systemctl start nginx
+  # - name: start
+  #   command: systemctl start nginx
 
   - name: Find all contents inside the directory
     ansible.builtin.find:
